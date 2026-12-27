@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Seatrush.Api/Seatrush.Api.csproj" />
+    <Project Path="src/Seatrush.Application/Seatrush.Application.csproj" />
+    <Project Path="src/Seatrush.Domain/Seatrush.Domain.csproj" />
+    <Project Path="src/Seatrush.Infrastructure/Seatrush.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Seatrush.UnitTests/Seatrush.UnitTests.csproj" />
+  </Folder>
+</Solution>
