@@ -9,7 +9,7 @@ builder.Services.AddErrorFormat();
 builder.Services.AddApiDocs();
 
 var app = builder.Build();
-app.UseErrorFormat();
+  app.UseErrorFormat( );
 app.MapHealthEndpoints();
 app.MapApiDocs();
 app.Run();
