@@ -12,9 +12,13 @@ changes, and should be testable without starting any of them.
 
 I chose four layers because they make the system easier to test and easier to change:
 
-- **Test:** a rule like "an event has to start in the future" is checked without a database.
-- **Change:** replacing the payment provider means one new piece in Infrastructure. The
-  rules about seats and orders stay as they are.
+- **Easier to test, because the rules don't depend on anything outside.** A rule like "an
+  event has to start in the future" needs only an event and a date, so its test starts no
+  database and no web server. It runs in milliseconds, and when it fails, the rule is
+  wrong, not the network.
+- **Easier to change, because each outside service sits behind an interface.** Application
+  says "charge this card" without knowing who does it. A new payment provider means one new
+  piece in Infrastructure, and the rules about seats and orders stay as they are.
 
 Each layer is its own project, and may only use the next:
 
@@ -24,9 +28,6 @@ Each layer is its own project, and may only use the next:
 | `Seatrush.Infrastructure` | Everything that talks to the outside | Application |
 | `Seatrush.Application` | What the system does, step by step | Domain |
 | `Seatrush.Domain` | The ticket rules | nothing |
-
-When Application needs something from outside, it describes it as an interface, and
-Infrastructure provides it.
 
 Two things guard the borders. The compiler refuses code from a project that isn't
 referenced, and `LayerTests` fails when Domain or Application gets a new reference.
@@ -40,7 +41,6 @@ referenced, and `LayerTests` fails when Domain or Application gets a new referen
 
 ## Consequences
 
-- The rules can be tested in milliseconds, with nothing to start.
 - More files, and a small feature often touches several projects.
 - Api references Infrastructure to connect everything at startup, so the compiler can't
   stop an endpoint from using the database directly. That's left to review.
