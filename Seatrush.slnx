@@ -6,6 +6,7 @@
     <Project Path="src/Seatrush.Infrastructure/Seatrush.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Seatrush.IntegrationTests/Seatrush.IntegrationTests.csproj" />
     <Project Path="tests/Seatrush.UnitTests/Seatrush.UnitTests.csproj" />
   </Folder>
 </Solution>

@@ -9,7 +9,9 @@ public static class HealthEndpoints
     {
         // "Is the process alive?" It doesn't look at the database: restarting the API
         // wouldn't fix a database that's down.
-        app.MapGet("/healthz", () => Results.Ok(new { status = "alive" }));
+        app.MapGet("/healthz", () => Results.Ok(new { status = "alive" }))
+            .WithTags("Health")
+            .WithSummary("Is the API running?");
 
         // "Can it do its work?" Runs every registered check, and answers 503 if one fails.
         app.MapHealthChecks("/readyz", new HealthCheckOptions
