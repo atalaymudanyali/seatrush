@@ -486,3 +486,6 @@ $RECYCLE.BIN/
 
 # Secrets
 .env
+
+# Private study notes, never published
+docs/NOTES.md

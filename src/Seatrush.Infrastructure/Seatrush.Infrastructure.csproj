@@ -4,4 +4,9 @@
     <ProjectReference Include="..\Seatrush.Application\Seatrush.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.16" />
+    <PackageReference Include="Npgsql.DependencyInjection" Version="10.0.4" />
+  </ItemGroup>
+
 </Project>

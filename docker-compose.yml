@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      # For this machine only. A real deployment sets its own, never committed.
+      POSTGRES_USER: seatrush
+      POSTGRES_PASSWORD: seatrush
+      POSTGRES_DB: seatrush
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: during its first setup PostgreSQL only listens on a local socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "seatrush"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    # A tiny first process that starts the API and passes signals on. Without it, an API
+    # that crashed at startup never exited, and its container looked alive.
+    init: true
+    environment:
+      # Inside Docker the database's address is its service name, not localhost.
+      ConnectionStrings__Database: Host=postgres;Database=seatrush;Username=seatrush;Password=seatrush
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      # The image has no curl, so this only checks that the port is open.
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
