@@ -17,14 +17,26 @@ services:
       timeout: 3s
       retries: 20
 
+  # Brings the tables up to date, then stops. The API waits for it.
+  migrate:
+    build: .
+    image: seatrush-api
+    command: ["migrate"]
+    init: true
+    environment: &api-environment
+      # Inside Docker the database's address is its service name, not localhost.
+      ConnectionStrings__Database: Host=postgres;Database=seatrush;Username=seatrush;Password=seatrush
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   api:
     build: .
+    image: seatrush-api
     # A tiny first process that starts the API and passes signals on. Without it, an API
     # that crashed at startup never exited, and its container looked alive.
     init: true
-    environment:
-      # Inside Docker the database's address is its service name, not localhost.
-      ConnectionStrings__Database: Host=postgres;Database=seatrush;Username=seatrush;Password=seatrush
+    environment: *api-environment
     ports:
       - "127.0.0.1:8080:8080"
     healthcheck:
@@ -34,8 +46,8 @@ services:
       timeout: 3s
       retries: 20
     depends_on:
-      postgres:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   postgres-data:
