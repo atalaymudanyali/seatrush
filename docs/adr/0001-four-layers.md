@@ -10,7 +10,13 @@ changes, and should be testable without starting any of them.
 
 ## Decision
 
-Four projects. Each one may only use the next:
+I chose four layers because they make the system easier to test and easier to change:
+
+- **Test:** a rule like "an event has to start in the future" is checked without a database.
+- **Change:** replacing the payment provider means one new piece in Infrastructure. The
+  rules about seats and orders stay as they are.
+
+Each layer is its own project, and may only use the next:
 
 | Project | Holds | May use |
 |---|---|---|
